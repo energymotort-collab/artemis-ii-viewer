@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Artemis II Науковий візуалізатор траєкторії</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <canvas id="scene"></canvas>
+
+      <div class="chrome top-left">
+        <div id="eyebrow" class="eyebrow">Локальний науковий візуалізатор</div>
+        <h1>Artemis II</h1>
+        <p id="subtitle" class="subtitle">Точна траєкторія, Земля й Місяць за даними NASA/JPL, красивий рух корабля, події місії та вільне обертання камери мишею в будь-який момент.</p>
+
+        <div class="button-row compact" id="languageModes">
+          <button data-language="uk" class="active">Українська</button>
+          <button data-language="en">English</button>
+        </div>
+
+        <div class="button-row" id="cameraModes">
+          <button data-camera="auto" class="active">Авто</button>
+          <button data-camera="overview">Огляд</button>
+          <button data-camera="follow">За кораблем</button>
+          <button data-camera="moon">Місяць</button>
+          <button data-camera="free">Вільна орбіта</button>
+        </div>
+
+        <div class="button-row compact" id="speedModes">
+          <button data-speed="0.5" class="active">0.5x</button>
+          <button data-speed="1">1x</button>
+          <button data-speed="3">3x</button>
+          <button data-speed="8">8x</button>
+          <button data-speed="16">16x</button>
+        </div>
+
+        <div class="solar-card">
+          <div id="solarLabel" class="metric-label">Земля навколо Сонця</div>
+          <div class="solar-row">
+            <div class="solar-orbit">
+              <div class="solar-ring"></div>
+              <div class="solar-sun"></div>
+              <div id="solarEarth" class="solar-earth"></div>
+            </div>
+            <div class="solar-copy">
+              <div id="solarDate" class="solar-date">...</div>
+              <div id="solarNote" class="solar-note">Геліоцентрична орбіта Землі навколо Сонця. Положення обчислюється з реального Sun-вектора, масштаб стиснений лише для наочності.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chrome top-right">
+        <div id="currentEventLabel" class="metric-label">Поточна подія</div>
+        <div id="eventTitle" class="event-title">Завантаження...</div>
+        <div id="eventCaption" class="event-caption"></div>
+
+        <div class="metrics-grid">
+          <div>
+            <div class="metric-label">UTC</div>
+            <div id="utcValue" class="metric-value">...</div>
+          </div>
+          <div>
+            <div id="phaseLabel" class="metric-label">Фаза</div>
+            <div id="segmentValue" class="metric-value">...</div>
+          </div>
+          <div>
+            <div id="distanceLabel" class="metric-label">Відстань від Землі</div>
+            <div id="distanceValue" class="metric-value">...</div>
+          </div>
+          <div>
+            <div id="speedLabel" class="metric-label">Швидкість</div>
+            <div id="speedValue" class="metric-value">...</div>
+          </div>
+        </div>
+
+        <div id="sourceBadge" class="source-badge">...</div>
+        <div id="statusDisclaimer" class="source-badge subtle-badge">Неофіційна візуалізація. Не афілійовано з NASA або JPL.</div>
+        <div id="scientificNote" class="scientific-note">
+          Розмір корабля візуально збільшено для читабельності. Публічні NASA OEM-вектори діють з 2026-04-02 01:57:37 UTC до межі входу в атмосферу; старт і приводнення відновлені за офіційним таймінгом місії.
+        </div>
+      </div>
+
+      <div class="chrome bottom-bar">
+        <div class="timeline-head">
+          <button id="playPause" class="primary">Пауза</button>
+          <div class="frame-readout">
+            <span id="frameValue">Кадр 1</span>
+            <span id="timeValue">00:00</span>
+          </div>
+        </div>
+
+        <div class="timeline-wrap">
+          <input id="timeline" type="range" min="1" max="2160" value="1" step="1" />
+          <div id="timelineMarkers" class="timeline-markers"></div>
+        </div>
+
+        <div id="eventChips" class="event-chips"></div>
+
+        <div class="legal-row">
+          <span id="legalLabel" class="legal-label">Документи</span>
+          <div class="legal-links">
+            <a id="legalCenterLink" href="./legal/">Legal Center</a>
+            <a id="privacyLink" href="./legal/privacy.html">Privacy</a>
+            <a id="attributionLink" href="./legal/attribution.html">Credits</a>
+            <a id="disclaimerLink" href="./legal/disclaimer.html">Disclaimer</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
