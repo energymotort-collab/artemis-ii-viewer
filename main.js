@@ -368,7 +368,7 @@ async function init() {
   const defaultPanels = getDefaultCollapsedPanels();
   state.collapsedPanels.left = readStoredPanelState("left") ?? defaultPanels.left;
   state.collapsedPanels.right = readStoredPanelState("right") ?? defaultPanels.right;
-  if (isCompactViewport() && !state.collapsedPanels.left && !state.collapsedPanels.right) {
+  if (isTabletViewport() && !state.collapsedPanels.left && !state.collapsedPanels.right) {
     state.collapsedPanels.right = true;
   }
 
@@ -900,7 +900,7 @@ function bindUi() {
     camera.updateProjectionMatrix();
     renderer.setPixelRatio(Math.min(window.devicePixelRatio * 1.1, getMaxPixelRatio()));
     renderer.setSize(window.innerWidth, window.innerHeight);
-    if (isCompactViewport() && !state.collapsedPanels.left && !state.collapsedPanels.right) {
+    if (isTabletViewport() && !state.collapsedPanels.left && !state.collapsedPanels.right) {
       setPanelCollapsed("right", true, { persist: false });
     } else {
       applyPanelStates();
@@ -1247,7 +1247,7 @@ function getDefaultCollapsedPanels() {
 function setPanelCollapsed(name, collapsed, options = {}) {
   const { persist = true } = options;
   state.collapsedPanels[name] = collapsed;
-  if (!collapsed && isCompactViewport()) {
+  if (!collapsed && isTabletViewport()) {
     const other = name === "left" ? "right" : "left";
     state.collapsedPanels[other] = true;
   }
@@ -1279,10 +1279,15 @@ function applyPanelStates() {
 
 function updateShipScale() {
   const cameraDistance = camera.position.distanceTo(stage.ship.position);
-  const minPixels = state.focusTargetName === "ship" ? 92 : 72;
-  const distanceScale = cameraDistance * 0.028;
-  const pixelScale = worldUnitsForPixels(cameraDistance, minPixels) / SHIP_BASE_LENGTH;
-  const visualScale = THREE.MathUtils.clamp(Math.max(distanceScale, pixelScale), 0.12, 7.2);
+  const readabilityPixels = state.focusTargetName === "ship" ? 18 : 12;
+  const physicalBias = THREE.MathUtils.clamp(0.0026 + cameraDistance * 0.00052, 0.0026, isCompactViewport() ? 0.011 : 0.015);
+  const readableBias = worldUnitsForPixels(cameraDistance, readabilityPixels) / SHIP_BASE_LENGTH;
+  const readabilityMix = state.focusTargetName === "ship" ? 0.16 : 0.08;
+  const visualScale = THREE.MathUtils.clamp(
+    THREE.MathUtils.lerp(physicalBias, readableBias, readabilityMix),
+    0.0026,
+    isCompactViewport() ? 0.013 : 0.018
+  );
   stage.ship.scale.lerp(tempVecA.setScalar(visualScale), 0.24);
 }
 
@@ -1292,8 +1297,8 @@ function updateFocusMarkers() {
   }
   const shipDistance = camera.position.distanceTo(stage.ship.position);
   const shipPixelLength = (stage.ship.scale.x * SHIP_BASE_LENGTH) / worldUnitsForPixels(shipDistance, 1);
-  const showShipBillboard = shipPixelLength < 132;
-  const showShipMarker = !showShipBillboard && shipPixelLength < 24;
+  const showShipBillboard = shipPixelLength < (state.focusTargetName === "ship" ? 56 : 40);
+  const showShipMarker = !showShipBillboard && shipPixelLength < 12;
 
   stage.shipPickTarget.position.copy(stage.ship.position);
   const pickRadius = Math.max(stage.ship.scale.x * SHIP_BASE_LENGTH * 0.6, worldUnitsForPixels(shipDistance, 20));
@@ -1301,7 +1306,7 @@ function updateFocusMarkers() {
 
   stage.shipBillboard.visible = showShipBillboard;
   stage.shipBillboard.position.copy(stage.ship.position);
-  const billboardScale = worldUnitsForPixels(shipDistance, state.focusTargetName === "ship" ? 124 : 104);
+  const billboardScale = worldUnitsForPixels(shipDistance, state.focusTargetName === "ship" ? 68 : 56);
   stage.shipBillboard.scale.set(billboardScale, billboardScale, 1);
   stage.shipBillboard.material.opacity = state.focusTargetName === "ship" ? 0.98 : 0.88;
 

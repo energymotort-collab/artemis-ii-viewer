@@ -542,43 +542,174 @@ button.primary {
 }
 
 @media (max-width: 1180px) {
+  .top-left,
+  .top-right,
+  .bottom-bar {
+    background: none;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .top-left,
+  .top-right {
+    padding: 0;
+    overflow: visible;
+  }
+
+  .top-left .panel-body > :not(#languageModes):not(#cameraModes):not(#speedModes),
+  .top-right .panel-body > :not(.metrics-grid) {
+    display: none;
+  }
+
+  .top-left .panel-body,
+  .top-right .panel-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .top-left .panel-toolbar,
+  .top-right .panel-toolbar {
+    margin-bottom: 4px;
+  }
+
   .top-left {
-    width: min(330px, calc(50vw - var(--gutter) - 14px));
-    max-height: min(30vh, 320px);
+    width: min(248px, calc(44vw - var(--gutter) - 10px));
+    max-height: none;
   }
 
   .top-right {
-    width: min(316px, calc(46vw - var(--gutter-right) - 10px));
+    width: min(220px, calc(38vw - var(--gutter-right) - 10px));
     top: var(--gutter-top);
     right: var(--gutter-right);
     left: auto;
     bottom: auto;
-    max-height: min(28vh, 292px);
+    max-height: none;
   }
 
   .bottom-bar {
-    max-height: min(20vh, 190px);
+    padding: 0;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .top-left .button-row {
+    gap: 5px;
+  }
+
+  .top-left .button-row.compact {
+    margin-top: 0;
+  }
+
+  #languageModes,
+  #cameraModes,
+  #speedModes {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 1px;
+    scrollbar-width: none;
+  }
+
+  #languageModes button,
+  #cameraModes button,
+  #speedModes button {
+    flex: 0 0 auto;
+  }
+
+  .top-left button,
+  .top-right button,
+  .bottom-bar button,
+  .bottom-bar .event-chip {
+    background: none;
+    border-color: rgba(151, 238, 255, 0.24);
+    box-shadow: none;
+  }
+
+  .top-right .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, auto));
+    gap: 6px 12px;
+    margin: 0;
+    justify-content: end;
+  }
+
+  .top-right .metric-label {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+
+  .top-right .metric-value {
+    margin-top: 2px;
+    font-size: 12px;
+  }
+
+  .bottom-bar .event-chips {
+    display: none;
+  }
+
+  .bottom-bar #privacyLink,
+  .bottom-bar #attributionLink,
+  .bottom-bar #disclaimerLink,
+  .bottom-bar .legal-label {
+    display: none;
+  }
+
+  .bottom-bar .legal-row {
+    justify-content: flex-end;
+    margin-top: 4px;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .bottom-bar .legal-links {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .bottom-bar .timeline-head {
+    margin-bottom: 4px;
+  }
+
+  .bottom-bar .frame-readout {
+    font-size: 11px;
+  }
+
+  .bottom-bar #timeline {
+    min-height: 20px;
+  }
+
+  .bottom-bar .timeline-markers {
+    height: 12px;
+    margin-top: 1px;
+  }
+
+  .bottom-bar .timeline-marker {
+    top: 2px;
+    width: 7px;
+    height: 7px;
   }
 }
 
 @media (max-width: 820px), (max-height: 820px) {
   .chrome {
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 
   .top-left,
   .top-right {
-    width: min(292px, calc(100vw - 24px));
-    border-radius: 18px;
+    width: auto;
+    border-radius: 0;
   }
 
   .top-left {
     top: max(12px, env(safe-area-inset-top));
     left: max(12px, env(safe-area-inset-left));
     right: auto;
-    padding: 10px 12px 11px;
-    max-height: min(28vh, 250px);
+    padding: 0;
+    max-height: none;
   }
 
   .top-right {
@@ -586,8 +717,8 @@ button.primary {
     right: max(12px, env(safe-area-inset-right));
     left: auto;
     bottom: auto;
-    padding: 10px 12px 11px;
-    max-height: min(26vh, 230px);
+    padding: 0;
+    max-height: none;
   }
 
   .bottom-bar {
@@ -595,216 +726,117 @@ button.primary {
     right: max(12px, env(safe-area-inset-right));
     bottom: max(12px, env(safe-area-inset-bottom));
     width: auto;
-    border-radius: 18px;
-    padding: 8px 10px 9px;
-    max-height: min(18vh, 160px);
+    border-radius: 0;
+    padding: 0;
+    max-height: none;
   }
 
   .panel-shell.collapsed {
-    max-height: 42px;
-    padding: 7px 8px;
+    max-height: none;
+    padding: 0;
   }
 
   .panel-toolbar {
-    margin-bottom: 6px;
+    margin-bottom: 0;
+    gap: 6px;
   }
 
   .panel-shell-label {
-    font-size: 9px;
+    font-size: 8px;
     letter-spacing: 0.14em;
   }
 
   .panel-toggle {
-    width: 26px;
-    min-width: 26px;
-    height: 26px;
-    font-size: 14px;
-  }
-
-  h1 {
-    font-size: clamp(20px, 7vw, 30px);
-  }
-
-  .subtitle {
-    margin: 8px 0 10px;
+    width: 22px;
+    min-width: 22px;
+    height: 22px;
     font-size: 12px;
-    line-height: 1.35;
-    display: none;
-  }
-
-  .button-row {
-    gap: 5px;
   }
 
   button {
-    padding: 6px 9px;
-    font-size: 11px;
+    padding: 5px 8px;
+    font-size: 10px;
   }
 
-  .solar-row {
-    align-items: flex-start;
+  .top-left {
+    width: min(196px, calc(54vw - 12px));
   }
 
-  .solar-orbit {
-    width: 72px;
-    height: 72px;
+  .top-right {
+    width: min(168px, calc(44vw - 12px));
   }
 
-  .solar-ring {
-    inset: 4px;
+  .top-left .button-row {
+    gap: 4px;
   }
 
-  .solar-sun {
-    width: 15px;
-    height: 15px;
+  .top-right .metrics-grid {
+    gap: 4px 8px;
   }
 
-  .solar-note,
-  .scientific-note,
-  .gravity-note {
-    display: none;
+  .top-right .metric-label {
+    font-size: 8px;
   }
 
-  .metrics-grid {
-    gap: 8px 10px;
+  .top-right .metric-value {
+    font-size: 10px;
   }
 
-  .event-title {
-    font-size: clamp(18px, 6vw, 24px);
-  }
-
-  .event-caption,
-  .gravity-value,
-  .metric-value,
-  .frame-readout {
-    font-size: 11px;
-  }
-
-  .gravity-driver {
-    font-size: 13px;
-  }
-
-  .gravity-card {
-    margin-top: 8px;
-    padding: 8px 9px;
-  }
-
-  .gravity-grid {
+  .bottom-bar .timeline-head {
     gap: 6px;
-    margin-top: 6px;
+    margin-bottom: 3px;
   }
 
-  .gravity-cell {
-    padding: 7px 8px;
+  .bottom-bar .frame-readout {
+    gap: 6px;
+    font-size: 10px;
   }
 
-  .event-caption {
-    margin-bottom: 8px;
-    display: -webkit-box;
-    -webkit-line-clamp: 4;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+  .bottom-bar #playPause {
+    padding-inline: 8px;
   }
 
-  .timeline-head {
-    align-items: center;
-    flex-direction: row;
-    gap: 8px;
-    margin-bottom: 5px;
+  .bottom-bar #timeline {
+    min-height: 16px;
   }
 
-  .frame-readout {
-    flex-wrap: nowrap;
-    gap: 8px;
-    margin-left: auto;
+  .bottom-bar .timeline-markers {
+    height: 10px;
   }
 
-  .timeline-markers {
-    height: 14px;
+  .bottom-bar .timeline-marker {
+    width: 6px;
+    height: 6px;
   }
 
-  .timeline-marker {
-    top: 3px;
-    width: 7px;
-    height: 7px;
-  }
-
-  .timeline-marker::after {
-    display: none;
-  }
-
-  .event-chips {
-    max-height: none;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding-bottom: 2px;
-  }
-
-  .legal-row {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .legal-links {
-    justify-content: flex-start;
-  }
-
-  .top-left.panel-shell.collapsed,
-  .top-right.panel-shell.collapsed {
-    width: auto;
-    min-width: 98px;
-    max-width: 126px;
-    max-height: 42px;
-    padding: 7px 8px;
+  .bottom-bar .legal-links a {
+    font-size: 10px;
   }
 }
 
 @media (max-width: 560px) {
+  .top-left {
+    width: min(174px, calc(56vw - 10px));
+  }
+
+  .top-right {
+    width: min(152px, calc(42vw - 10px));
+  }
+
   .bottom-bar {
     left: max(10px, env(safe-area-inset-left));
     right: max(10px, env(safe-area-inset-right));
     width: auto;
-  }
-
-  .top-left {
-    top: max(10px, env(safe-area-inset-top));
-    left: max(10px, env(safe-area-inset-left));
-    width: min(268px, calc(100vw - 20px));
-    max-height: min(26vh, 220px);
-  }
-
-  .top-right {
-    top: max(10px, env(safe-area-inset-top));
-    right: max(10px, env(safe-area-inset-right));
-    width: min(260px, calc(100vw - 20px));
-    max-height: min(24vh, 200px);
-  }
-
-  .bottom-bar {
     bottom: max(10px, env(safe-area-inset-bottom));
-    max-height: min(18vh, 150px);
-  }
-
-  .solar-row {
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .metrics-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .gravity-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .event-chips {
     max-height: none;
-    overflow-x: auto;
-    overflow-y: hidden;
+  }
+
+  .top-right .metrics-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 6px;
   }
 
   .legal-row {
-    display: none;
+    margin-top: 3px;
   }
 }
